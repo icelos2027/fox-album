@@ -1,0 +1,16 @@
+{
+  "name": "观狐手帐",
+  "short_name": "观狐手帐",
+  "description": "赤狐、白狐、耳廓狐的照片画册和小档案。收藏只存在本机。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ede5",
+  "theme_color": "#f2ede5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

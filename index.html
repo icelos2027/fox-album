@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>观狐手帐</title>
+<meta name="description" content="赤狐、白狐、耳廓狐的照片画册和小档案。收藏只存在本机。">
+<meta name="theme-color" content="#f2ede5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="观狐手帐">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./fonts/lxgwwenkaigbscreen/result.min.css">
+<link rel="stylesheet" href="./fonts/lxgwwenkaimonogbscreen/result.min.css">
+<style>
+/* 布局：手机单栏，一屏一个任务；底部固定四个标签（画册 / 档案 / 小知识 / 我的）。
+   配色沿用「慢慢联系」「冬鸟手帐」：燕麦（默认）/ 暮紫，各有浅深两套；不用纯白纯黑；无动画；实线细边框。 */
+:root {
+  --bg: #f2ede5;
+  --surface: #faf7f2;
+  --surface-2: #ece5da;
+  --text: #3a332b;
+  --muted: #675e52;
+  --border: #e0d6c7;
+  --accent: #7e6447;
+  --accent-text: #faf7f2;
+  --accent-soft: #ebe1d3;
+  --accent-strong: #5e4a34;
+  --font-body: 'LXGW WenKai GB Screen', 'LXGW WenKai Screen', 'LXGW WenKai', 'LXGW WenKai TC', 'Kaiti SC', 'STKaiti', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai Mono TC', ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs-s: 0.8125rem;
+  --fs-m: 0.9375rem;
+  --fs-b: 1rem;
+  --fs-l: 1.1875rem;
+  --fs-xl: 1.5rem;
+  --r: 8px;
+  --bar-h: 58px;
+  --cols: 2;
+  color-scheme: light;
+}
+:root[data-palette="dusk"] {
+  --bg: #eeecf1; --surface: #f8f7fa; --surface-2: #e6e3ec; --text: #322f3a; --muted: #625e75;
+  --border: #dcd8e3; --accent: #645e80; --accent-text: #f8f7fa; --accent-soft: #e3e0ec; --accent-strong: #4a4563;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1b17; --surface: #27231e; --surface-2: #312c26; --text: #ded6ca; --muted: #b3a898;
+    --border: #3d372f; --accent: #a99174; --accent-text: #1f1913; --accent-soft: #3a3128; --accent-strong: #e3cfb2;
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"])[data-palette="dusk"] {
+    --bg: #1b1a20; --surface: #24232b; --surface-2: #2e2c36; --text: #dad7e1; --muted: #ada8bc;
+    --border: #3a3845; --accent: #9890b8; --accent-text: #1c1a24; --accent-soft: #34314a; --accent-strong: #d3cdea;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1b17; --surface: #27231e; --surface-2: #312c26; --text: #ded6ca; --muted: #b3a898;
+  --border: #3d372f; --accent: #a99174; --accent-text: #1f1913; --accent-soft: #3a3128; --accent-strong: #e3cfb2;
+  color-scheme: dark;
+}
+:root[data-theme="dark"][data-palette="dusk"] {
+  --bg: #1b1a20; --surface: #24232b; --surface-2: #2e2c36; --text: #dad7e1; --muted: #ada8bc;
+  --border: #3a3845; --accent: #9890b8; --accent-text: #1c1a24; --accent-soft: #34314a; --accent-strong: #d3cdea;
+}
+:root[data-font="large"] { font-size: 18.5px; }
+
+*, *::before, *::after { box-sizing: border-box; animation: none !important; scroll-behavior: auto !important; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: var(--fs-b); line-height: 1.7; letter-spacing: 0.01em;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent-strong); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; font-weight: 700; }
+p { margin: 0; }
+ul, ol { margin: 0; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; }
+
+.shell {
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: calc(18px + env(safe-area-inset-top, 0px)) calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 32px);
+}
+.view { display: flex; flex-direction: column; gap: 20px; }
+.pagehead { display: flex; flex-direction: column; gap: 4px; }
+.pagehead h1 { font-size: var(--fs-xl); }
+.pagehead .sub { color: var(--muted); font-size: var(--fs-s); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card h2 { font-size: var(--fs-l); }
+.card h3 { font-size: var(--fs-b); }
+.note { font-size: var(--fs-s); color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+.between { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.btn { font-size: var(--fs-m); padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); cursor: pointer; text-decoration: none; text-align: center; transition: background-color 120ms, color 120ms; }
+.btn.quiet { background: var(--surface); color: var(--accent-strong); border-color: var(--border); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.chip { display: inline-block; font-size: var(--fs-s); border: 1px solid var(--border); background: var(--bg); border-radius: 6px; padding: 1px 10px; color: var(--text); text-decoration: none; }
+a.chip:hover { border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button.chip { cursor: pointer; padding: 3px 10px; }
+button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button.chip:disabled { opacity: 0.45; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font-size: var(--fs-s); background: transparent; border: 0; padding: 5px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.seg.full { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+.seg.full button { padding: 7px 2px; white-space: nowrap; }
+.back { align-self: flex-start; }
+
+/* 画册 */
+.filters { display: flex; flex-direction: column; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px; }
+.grid.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { position: relative; display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .favmark { position: absolute; left: 6px; bottom: 6px; font-size: 11px; line-height: 1.6; background: var(--surface); color: var(--accent-strong); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; }
+.today a { display: block; }
+.today img, .hero img { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--surface-2); }
+.empty { padding: 24px 8px; text-align: center; color: var(--muted); font-size: var(--fs-m); }
+
+/* 看大图 */
+.vbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.vnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vnav .btn { padding: 8px 4px; }
+.big { margin: 0; }
+.big img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; border-radius: 6px; background: var(--surface-2); touch-action: pan-y pinch-zoom; }
+.cap { font-size: var(--fs-b); }
+.src { font-size: var(--fs-s); color: var(--muted); }
+.src a { color: var(--muted); }
+
+/* 档案 */
+.splist { list-style: none; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.splist li + li { border-top: 1px solid var(--border); }
+.splist a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; text-decoration: none; color: var(--text); }
+.splist a:hover { background: var(--surface-2); }
+.thumb { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; display: block; background: var(--surface-2); border: 1px solid var(--border); }
+.sp-name { font-size: var(--fs-b); font-weight: 700; }
+.sp-meta { font-size: var(--fs-s); color: var(--muted); }
+.sp-head h1 { font-size: var(--fs-xl); }
+.sp-head .sci { color: var(--muted); font-size: var(--fs-s); }
+.sp-head .sci i { font-style: italic; }
+dl.kv { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: var(--fs-m); }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; }
+.marks { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.cmp { display: flex; flex-direction: column; gap: 6px; }
+.cmp h3 { font-size: var(--fs-m); }
+.cmp-row { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 6.6em; gap: 8px; align-items: center; font-size: var(--fs-s); }
+.cmp-track { position: relative; height: 14px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); }
+.cmp-track i { position: absolute; top: 2px; bottom: 2px; min-width: 4px; border-radius: 2px; background: var(--accent); }
+.cmp-v { color: var(--muted); white-space: nowrap; }
+.cmp-axis { position: relative; height: 16px; font-size: 11px; color: var(--muted); font-family: var(--font-data); }
+.cmp-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.cmp-axis span:first-child { transform: none; }
+.cmp-axis span:last-child { transform: translateX(-100%); }
+
+/* 小知识 */
+.toc { list-style: none; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.toc li + li { border-top: 1px solid var(--border); }
+.toc a { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; text-decoration: none; color: var(--text); }
+.toc a:hover { background: var(--surface-2); }
+.toc .d { color: var(--muted); font-size: var(--fs-s); }
+.prose { display: flex; flex-direction: column; gap: 12px; max-width: 38em; }
+.steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--border); margin-left: 4px; }
+.steps li { position: relative; padding: 0 0 12px 16px; }
+.steps li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.steps b { font-family: var(--font-data); font-weight: 400; color: var(--accent-strong); margin-right: 6px; }
+
+/* 我的 */
+.stat { display: flex; gap: 24px; flex-wrap: wrap; }
+.stat div { display: flex; flex-direction: column; }
+.stat .v { font-family: var(--font-data); font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+.stat .k { font-size: var(--fs-s); color: var(--muted); }
+.status { font-size: var(--fs-s); color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+.pref { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.credits { font-size: var(--fs-s); color: var(--muted); padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.credits a { color: var(--muted); }
+details > summary { cursor: pointer; color: var(--accent-strong); font-size: var(--fs-m); }
+details[open] > summary { margin-bottom: 10px; }
+.file-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.bar { height: 6px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+
+/* 底部标签 */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+  padding-right: max(8px, env(safe-area-inset-right, 0px));
+}
+.tabbar nav { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--bar-h); }
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 12px; border-radius: 6px; margin: 4px; }
+.tabbar a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a[aria-current="page"] { color: var(--accent-strong); background: var(--accent-soft); }
+
+@media (min-width: 560px) { .grid:not(.cols3) { grid-template-columns: repeat(calc(var(--cols) + 1), minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <section class="view" id="v-album" aria-labelledby="h-album"></section>
+  <section class="view" id="v-fox" aria-labelledby="h-fox" hidden></section>
+  <section class="view" id="v-notes" aria-labelledby="h-notes" hidden></section>
+  <section class="view" id="v-me" aria-labelledby="h-me" hidden></section>
+</div>
+
+<div class="tabbar">
+  <nav aria-label="主要栏目">
+    <a href="#album" data-tab="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg><span>画册</span></a>
+    <a href="#fox" data-tab="fox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1.2 5.5-1 8 .8 2.5-1.8 5-2 8-.8v13c-3-1.2-5.5-1-8 .8-2.5-1.8-5-2-8-.8z"/><path d="M12 6.3v13"/></svg><span>档案</span></a>
+    <a href="#notes" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3v14H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span>小知识</span></a>
+    <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>我的</span></a>
+  </nav>
+</div>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+
+/* =========================================================
+   数据：三种狐狸。数字来自英文维基百科对应条目（2026-12-15 查阅）；
+   中国保护级别来自 2021 年《国家重点保护野生动物名录》。
+   ========================================================= */
+const SP = [
+  {
+    id: 'red', n: '赤狐', formal: '赤狐', sci: 'Vulpes vulpes', en: 'Red fox', hero: 'r01',
+    aka: '也叫红狐、火狐。',
+    one: '北半球分布最广的狐狸，橙红色的毛，尾巴尖常是白色。',
+    kv: [
+      ['体长', '45–90 cm（不含尾巴）'],
+      ['尾长', '30–55.5 cm，超过体长的一半'],
+      ['耳长', '7.7–12.5 cm'],
+      ['体重', '2.2–14 kg；母狐通常比公狐轻 15–20%'],
+      ['肩高', '35–50 cm'],
+      ['住在哪', '整个北半球：欧亚大陆、北美、北非，后来被带到澳大利亚。森林、草原、农田和城市边缘都有。'],
+      ['吃什么', '以小型啮齿动物为主，也吃兔子、松鼠、鸟、爬行动物、昆虫，以及果实和蔬菜。'],
+      ['寿命', '野外通常不超过 5 年；人工饲养最长约 15 年。'],
+      ['保护', '全球：无危（IUCN）。中国：2021 年起为国家二级重点保护野生动物。'],
+    ],
+    marks: ['背部和头部橙红色，喉咙和腹部偏白。', '四条腿的下段和耳朵背面多为黑色。', '尾巴长而蓬松，尾尖常是白色。', '瞳孔是竖着的椭圆形。'],
+    family: ['每年繁殖一次，春天产崽；孕期 49–58 天。', '每窝平均 4–6 只，最多记录到 13 只。', '幼崽出生时看不见、听不见，也没有牙；13–15 天睁眼。', '3–4 周开始出洞、吃固体食物；哺乳期 6–7 周。', '6–7 个月长到成年大小。'],
+    facts: [
+      '扑鼠：先靠声音找准草丛或雪下猎物的位置，然后高高跃起，在空中用尾巴调整方向，落点最远可以在 5 米外。',
+      '成年赤狐有 12 种叫声，幼崽有 8 种，音高跨 5 个八度。',
+      '能跳过 2 米多高的围栏。',
+      '前脚 5 个脚趾，后脚 4 个。',
+      '除了常见的红色，还有黑色、银色和“十字狐”等毛色；北美有些亚种里，银色和十字色比较常见。',
+    ],
+  },
+  {
+    id: 'arctic', n: '白狐', formal: '北极狐', sci: 'Vulpes lagopus', en: 'Arctic fox', hero: 'a01',
+    aka: '常说的“白狐”就是北极狐。多数北极狐冬天全身白色，夏天变成棕色。',
+    one: '住在北极苔原，冬天全身雪白，耳朵短、脸圆。',
+    kv: [
+      ['体长', '公狐 46–68 cm（平均 55）；母狐 41–55 cm（平均 52）'],
+      ['尾长', '约为体长的三分之一'],
+      ['耳朵', '短而厚，可以减少散热'],
+      ['体重', '公狐 3.2–9.4 kg（平均 3.5）；母狐 1.4–3.2 kg（平均 2.9）'],
+      ['肩高', '25–30 cm'],
+      ['住在哪', '环绕北极的苔原：北欧、亚洲北部、北美北部、格陵兰和冰岛，最高到海拔 3000 米。'],
+      ['吃什么', '有旅鼠的地方主要吃旅鼠，一家狐狸一天能吃几十只；也吃狼和北极熊吃剩的动物尸体。'],
+      ['寿命', '多数野外个体活不过第一年；成年后平均再活 3–4 年，最长 11 年。人工饲养最长 16 年。'],
+      ['保护', '全球：无危（IUCN）。北欧（芬诺斯坎底亚）的种群为濒危。'],
+    ],
+    marks: ['白色型：冬天全身白色；夏天背部棕色，两侧和腹部颜色浅一些。', '蓝色型：夏天是黑、棕或灰色，冬天只稍微变浅。', '耳朵短，口鼻短，腿也短，看起来比赤狐圆。', '脚掌底下长着毛。'],
+    family: ['通常 4–5 月繁殖，孕期约 52 天。', '每窝 3–25 只，是食肉目动物里最多的。', '旅鼠多的年份，白色型母狐一窝可以有 6–18 只；蓝色型平均每年 5–6 只。', '洞穴是复杂的隧道系统，最大约 1000 平方米，可以被很多代狐狸连续用几十年。'],
+    facts: [
+      '它的毛是哺乳动物里保暖最好的。冬毛的长度是夏毛的两倍，约 70% 是细软的底绒。',
+      '学名 lagopus 来自希腊语，意思是“兔子的脚”，指它脚底长毛，和寒冷地区的野兔一样。',
+      '全世界约 90% 是白色型。蓝色型在冰岛占 65–70%，在北欧占 25–30%。',
+      '它是冰岛唯一的原生陆地哺乳动物，上一个冰期末从冻住的海面走到冰岛。',
+      '2019 年挪威极地研究所公布：一只一岁的母狐从斯瓦尔巴群岛出发，21 天走了 1512 公里到格陵兰，之后到了加拿大的埃尔斯米尔岛。76 天共走 3506 公里，平均每天 46 公里多，最多一天 155 公里。',
+    ],
+  },
+  {
+    id: 'fennec', n: '耳廓狐', formal: '耳廓狐', sci: 'Vulpes zerda', en: 'Fennec fox', hero: 'f01',
+    aka: '也叫大耳狐、沙漠狐。',
+    one: '最小的犬科动物，住在撒哈拉沙漠，耳朵和身体的比例在犬科里最大。',
+    kv: [
+      ['体长', '母狐 34.5–39.5 cm；公狐 39–39.5 cm'],
+      ['尾长', '23–25 cm'],
+      ['耳长', '9–10 cm（母狐 9–9.5，公狐 10）'],
+      ['体重', '母狐 1–1.9 kg；公狐至少 1.3 kg'],
+      ['住在哪', '北非撒哈拉：从西撒哈拉、毛里塔尼亚到苏丹北部，包括埃及和西奈半岛。喜欢小沙丘和长着稀疏草丛、灌木的开阔沙地。'],
+      ['吃什么', '杂食：小型啮齿动物、蜥蜴（壁虎、石龙子）、小鸟和鸟蛋、昆虫，也吃果实、叶子、根和块茎。'],
+      ['寿命', '野外约 10 年；人工饲养最长 14 年。'],
+      ['保护', '全球：无危（IUCN，2015）；列入 CITES 附录 II。'],
+    ],
+    marks: ['全身奶油色到浅沙色。', '耳朵非常大，内侧颜色浅。', '尾巴蓬松，尾尖颜色深。', '体重 1–1.9 kg，比一般家猫还轻。'],
+    family: ['1–4 月交配，3–6 月产崽；孕期通常 50–52 天，偶尔到 63 天。', '每窝 1–4 只，8–11 天睁眼。', '61–70 天断奶，父母照顾到 16–17 周大。'],
+    facts: [
+      '大耳朵可能有两个用处：散热，以及听清猎物的位置。',
+      '主要在夜里活动，避开白天的高温，也减少喘气带走的水分。',
+      '肾脏大而致密，水少的时候能省水；身体需要的水大多来自食物，有水时也会喝。',
+      '脚掌长着浓密的毛，方便走在滚烫的沙地上。',
+      '硬土里的洞最大约 120 平方米，最多 15 个出口；松沙里的洞简单，只有一个出口、一个洞室。',
+      '叫声有吠叫、类似呼噜的声音、尖声短叫和吱吱声。',
+      '它是阿尔及利亚的国家动物。英文名 fennec 来自阿拉伯语 fanak。',
+    ],
+  },
+];
+const SPById = Object.fromEntries(SP.map((s) => [s.id, s]));
+const TAGS = [['look', '看镜头'], ['sleep', '睡觉'], ['kit', '幼崽'], ['group', '两只以上'], ['yawn', '哈欠和懒腰'], ['snow', '雪地']];
+const TAGName = Object.fromEntries(TAGS);
+
+/* 照片：Wikimedia Commons，各按 CC 许可使用，只缩小了尺寸。
+   字段：id、sp 种类、tags 内容、cap 说明、w/h 大图尺寸、a 作者、l 许可、u 原图页面 */
+const PHOTOS = [{"id":"r01","sp":"red","tags":["look"],"cap":"阿拉斯加诺姆附近的一只赤狐，正对着镜头，脸颊和下巴是白色。","w":1280,"h":925,"a":"Gregory \"Slobirdr\" Smith","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Alaska_Red_Fox_(Vulpes_vulpes).jpg"},{"id":"r02","sp":"red","tags":["kit","group","look"],"cap":"塞尔维亚，一窝赤狐幼崽挤在洞口里。","w":1280,"h":853,"a":"Divlja Srbija","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Mlade_lisice_u_rupi.jpg"},{"id":"r03","sp":"red","tags":["sleep","snow"],"cap":"一只赤狐在雪地上蜷成一团睡觉。","w":1280,"h":853,"a":"Raita Futo from Tokyo, Japan","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_sleeping_(51900271802).jpg"},{"id":"r04","sp":"red","tags":["kit","group"],"cap":"阿拉伯赤狐妈妈和幼崽碰鼻子。","w":1280,"h":944,"a":"BirderSajan","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Arabian_Red_Fox_with_Juvenile.jpg"},{"id":"r05","sp":"red","tags":["kit"],"cap":"一只赤狐幼崽把前爪搭在石头上，站起来张望。","w":1280,"h":849,"a":"Alaska Region U.S. Fish & Wildlife Service","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:2008-08-28_Red_Fox_kit.jpg"},{"id":"r06","sp":"red","tags":["yawn","snow"],"cap":"意大利大帕拉迪索国家公园，一只赤狐坐在雪地里打哈欠。","w":1280,"h":853,"a":"Alberto Peracchio","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lo_sbadiglio.jpg"},{"id":"r07","sp":"red","tags":["sleep"],"cap":"一只赤狐趴在树桩顶上睡觉。","w":1280,"h":800,"a":"Pexels","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Fox-g2ad692262_1920.jpg"},{"id":"r08","sp":"red","tags":["kit","look"],"cap":"一只毛茸茸的赤狐幼崽，看着镜头。","w":1280,"h":960,"a":"Gore Lamar, U.S. Fish and Wildlife Service","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Baby_red_fox_vulpes_vulpes.jpg"},{"id":"r09","sp":"red","tags":[],"cap":"堪察加半岛的维柳钦斯基火山前，一只赤狐蜷在石头顶上。","w":1280,"h":902,"a":"NadezhdaKhaustova","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D0%B0-%D0%BE%D0%B3%D0%BD%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%92%D0%B8%D0%BB%D1%8E%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0.jpg"},{"id":"r10","sp":"red","tags":["kit","group"],"cap":"两只赤狐幼崽在打闹。","w":1280,"h":967,"a":"Rhododendrites","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Red_fox_kits_playing_Bombay_Hook_(36455).jpg"},{"id":"r11","sp":"red","tags":["sleep"],"cap":"一只赤狐蜷着睡觉，尾巴围在身前。","w":1280,"h":878,"a":"Anthony Quintano from Honolulu, HI, United States","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Sleeping_Fox_(16135742949).jpg"},{"id":"r12","sp":"red","tags":["kit","look"],"cap":"一只赤狐幼崽把下巴贴在地上，看着镜头。","w":1280,"h":853,"a":"Larry Lamsa","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_Den_(48068668757).jpg"},{"id":"r13","sp":"red","tags":[],"cap":"一只赤狐在草地上高高跳起。","w":1280,"h":854,"a":"Dorothy Jenkins","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Mr_Red_Fox_(52090804579).jpg"},{"id":"r14","sp":"red","tags":["snow","look"],"cap":"瑞典北部的保护区，一只赤狐站在雪地里。","w":1280,"h":960,"a":"ClaudiaTen","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"},{"id":"r15","sp":"red","tags":["kit","yawn"],"cap":"一只赤狐幼崽张大嘴打哈欠。","w":1280,"h":853,"a":"Kyla Marino","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_Kit_Yawn_(49170912286).jpg"},{"id":"r16","sp":"red","tags":["sleep"],"cap":"意大利大帕拉迪索国家公园，一只赤狐趴在开着小黄花的草地上睡觉。","w":1280,"h":854,"a":"Luca Casale","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Volpe_rossa.jpg"},{"id":"r17","sp":"red","tags":["kit","look"],"cap":"一只赤狐幼崽趴着，看着镜头。","w":1280,"h":853,"a":"Judy Gallagher","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Red_Fox_-_Vulpes_vulpes_(juvenile)_-_6979216600.jpg"},{"id":"r18","sp":"red","tags":["kit","look"],"cap":"一只黑色毛的赤狐幼崽。赤狐除了红色，也有黑色和银色的。","w":1280,"h":854,"a":"USFWSAlaska","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Black_Fox_Kit_Stare_(53610349382).jpg"},{"id":"r19","sp":"red","tags":["yawn","snow"],"cap":"一只赤狐在雪地上伸懒腰，前腿伸直。","w":1280,"h":721,"a":"Inger Elisabeth Grenborgen","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Red_fox_stretching_with_tongue_out_of_mouth_2.jpg"},{"id":"r20","sp":"red","tags":["kit","look"],"cap":"一只赤狐幼崽站在草丛里，看着镜头。","w":1280,"h":1280,"a":"dfaulder","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Red_Fox_(28293814847).jpg"},{"id":"r21","sp":"red","tags":["sleep"],"cap":"一只赤狐在草地上蜷成一团睡觉。","w":1280,"h":726,"a":"Peter Trimming","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Sleepy_fox_01.jpg"},{"id":"r22","sp":"red","tags":["kit","look"],"cap":"一只年轻的赤狐趴在草地上，只露出头。","w":1280,"h":940,"a":"Peter Trimming from Croydon, England","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_Cub_(5922018894).jpg"},{"id":"r23","sp":"red","tags":[],"cap":"苏格兰的一只赤狐跳过铁丝网围栏。","w":1280,"h":853,"a":"caroline legg","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_in_Scotland.jpg"},{"id":"r24","sp":"red","tags":["kit","look"],"cap":"一只赤狐幼崽站着，四条腿的下段是黑色的。","w":834,"h":1280,"a":"Judy Gallagher","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Red_Fox_-_Vulpes_vulpes_(juvenile)_-_7125303801.jpg"},{"id":"r25","sp":"red","tags":["sleep"],"cap":"一只赤狐趴在木板上睡觉，前爪伸在外面。","w":1280,"h":853,"a":"Raita Futo from Tokyo, Japan","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_sleeping_(51901324463).jpg"},{"id":"r26","sp":"red","tags":["kit","look"],"cap":"一只赤狐幼崽趴在洞口边。","w":1280,"h":932,"a":"USFWS Mountain-Prairie","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fox_Den_at_Two_Ponds_(15015464818).jpg"},{"id":"r27","sp":"red","tags":["yawn"],"cap":"一只赤狐趴在草地上打哈欠。","w":1280,"h":1181,"a":"Peter Trimming","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:%27Frodo%27_Yawn_-_geograph.org.uk_-_2448980.jpg"},{"id":"r28","sp":"red","tags":["group"],"cap":"几只赤狐在草地上玩。","w":1280,"h":848,"a":"Ott Rebane from Estonia","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:M%C3%A4ngupaar_(41539828740).jpg"},{"id":"r29","sp":"red","tags":["snow","look"],"cap":"乌克兰的国家公园里，一只赤狐站在雪地上看着镜头。","w":1280,"h":897,"a":"Hrybachov Mykhailo","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:%22%D0%9B%D0%B8%D1%81%D0%B8%D1%86%D1%8F%22_(cropped).jpg"},{"id":"r30","sp":"red","tags":["kit","look"],"cap":"一只年轻的赤狐站在白桦树旁，看着镜头。","w":1263,"h":1126,"a":"Peter Trimming from Croydon, England","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:%22Is_this_a_nice_enough_pose%3F%22_(6976300360).jpg"},{"id":"a01","sp":"arctic","tags":["look"],"cap":"一只白色的北极狐趴在石头上，正对着镜头。","w":1280,"h":853,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_Fox_-_Paying_Attn_(10683150496).jpg"},{"id":"a02","sp":"arctic","tags":["kit","look"],"cap":"冰岛北极狐中心的一只幼崽，毛是深色的，看着镜头。","w":1280,"h":960,"a":"Dror Ben Abba","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_fox_cub.JPG"},{"id":"a03","sp":"arctic","tags":["yawn","snow"],"cap":"一只白色的北极狐趴在雪地里打哈欠。","w":1280,"h":853,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Sleepy_Arctic_Fox_(41624435701).jpg"},{"id":"a04","sp":"arctic","tags":["look"],"cap":"一只白色的北极狐蜷成一团，抬眼看着镜头。","w":1280,"h":914,"a":"Quartl","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Alopex_lagopus_qtl1.jpg"},{"id":"a05","sp":"arctic","tags":["kit","group","look"],"cap":"阿拉斯加的苔原上，两只年轻的北极狐挨着站在洞穴外的小坡上。","w":1280,"h":854,"a":"Alaska Region U.S. Fish & Wildlife Service from Anchorage, United States","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Arctic_fox_siblings_(51357990844).jpg"},{"id":"a06","sp":"arctic","tags":["sleep"],"cap":"一只北极狐在石头上蜷成一团睡觉。","w":1280,"h":853,"a":"Matthias","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Sleeping_Arctic_Fox_Schlafender_Polarfuchs_(134052085).jpeg"},{"id":"a07","sp":"arctic","tags":["kit","group","look"],"cap":"两只深色的北极狐幼崽坐在一起。","w":1280,"h":855,"a":"Boylan Mike, U.S. Fish and Wildlife Service","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Two_cute_arctic_fox_pups.jpg"},{"id":"a08","sp":"arctic","tags":[],"cap":"一只白色的北极狐闭着眼睛，伸出舌头。","w":1280,"h":853,"a":"Matthias","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_Fox_Polarfuchs_(137692685).jpeg"},{"id":"a09","sp":"arctic","tags":["snow"],"cap":"一只白色的北极狐蜷在雪地里的树桩之间。","w":1280,"h":856,"a":"Keith Morehouse","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Alopex_lagopus_coiled_up_in_snow.jpg"},{"id":"a10","sp":"arctic","tags":["group","look"],"cap":"三只北极狐，正在长回冬天的厚毛。","w":1280,"h":854,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Three_Arctic_Foxes_(10683163264).jpg"},{"id":"a11","sp":"arctic","tags":["yawn"],"cap":"一只灰色毛的北极狐在打哈欠。","w":1280,"h":853,"a":"Musicaline","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Renard_polaire_DSCF2609.jpg"},{"id":"a12","sp":"arctic","tags":["look"],"cap":"一只白色的北极狐把下巴搁在木头上，一只前爪伸在外面。","w":1280,"h":854,"a":"Mark Dumont","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Sleepy_Arctic_Fox.jpg"},{"id":"a13","sp":"arctic","tags":["kit"],"cap":"一只年轻的北极狐蜷在洞外的山坡上休息，旁边开着黄花。","w":1280,"h":854,"a":"USFWSAlaska","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Juvenile_Arctic_fox_(51357253386).jpg"},{"id":"a14","sp":"arctic","tags":["yawn","snow"],"cap":"一只白色的北极狐在雪地里伸懒腰，张嘴打哈欠。","w":1280,"h":816,"a":"Emma","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_fox_(6375712425).jpg"},{"id":"a15","sp":"arctic","tags":["look"],"cap":"一只白色的北极狐趴在洞口，看着镜头。","w":1280,"h":960,"a":"4028mdk09","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Polarfuchs_Tiergarten_Worms_2011.JPG"},{"id":"a16","sp":"arctic","tags":["kit","group"],"cap":"两只深色的北极狐幼崽在打闹。","w":1280,"h":855,"a":"Boylan Mike, U.S. Fish and Wildlife Service","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Arctic_fox_pups_animals.jpg"},{"id":"a17","sp":"arctic","tags":["sleep"],"cap":"阿拉斯加圣保罗岛，一只北极狐蜷成一团睡觉。","w":1280,"h":853,"a":"Don Henise","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_Fox_2012-06-09_(1)_(7982765293).jpg"},{"id":"a18","sp":"arctic","tags":[],"cap":"一只白色的北极狐蜷着身子，回头看。","w":1280,"h":853,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_Fox_Coiled_(16143012388).jpg"},{"id":"a19","sp":"arctic","tags":["kit","look"],"cap":"一只北极狐幼崽趴着，夏天的毛是深灰色。","w":1280,"h":872,"a":"Hinke/Sacilotto, Alaska Maritime National Wildlife Refuge (USFWS)","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Alopex_lagopus_cub_(summer_coat).jpg"},{"id":"a20","sp":"arctic","tags":["sleep"],"cap":"一只白色的北极狐趴着，眯着眼睛打盹。","w":1280,"h":853,"a":"Sander van der Wel from Netherlands","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Poolvosje_(3995467563).jpg"},{"id":"a21","sp":"arctic","tags":["group"],"cap":"一只白色和一只深色的北极狐在打闹。","w":1280,"h":853,"a":"Matthias","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Discussion_Among_Foxes_(138021105).jpeg"},{"id":"a22","sp":"arctic","tags":["yawn"],"cap":"俄罗斯新地岛，一只换上夏毛的北极狐在伸懒腰。","w":1280,"h":853,"a":"Nixette","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_fox_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-1.jpg"},{"id":"a23","sp":"arctic","tags":["group","look"],"cap":"两只白色的北极狐，一只坐着，一只趴着。","w":1280,"h":854,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Arctic_Foxes_(8154290495).jpg"},{"id":"a24","sp":"arctic","tags":["sleep"],"cap":"一只白色的北极狐趴在落叶上打盹。","w":1280,"h":960,"a":"4028mdk09","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:D%C3%B6sender_Polarfuchs_Tiergarten_Worms_2011.JPG"},{"id":"a25","sp":"arctic","tags":["look"],"cap":"一只北极狐坐在草地上，身体是灰色，尾巴是白色。","w":1280,"h":960,"a":"Gzen92","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Renard_polaire_(Vulpes_lagopus)_(Rhodes).jpg"},{"id":"a26","sp":"arctic","tags":[],"cap":"一只毛有点湿的白色北极狐躲在树枝后面，眯着眼睛。","w":1280,"h":853,"a":"Eric Kilby from Somerville, MA, USA","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Soggy_Fox_Hiding_in_a_Tree_(11639788834).jpg"},{"id":"a27","sp":"arctic","tags":["sleep"],"cap":"一只北极狐侧躺在草丛里睡觉。","w":1280,"h":853,"a":"Greg Clarke","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Sleeping_Artic_fox_-_Ireland.jpg"},{"id":"a28","sp":"arctic","tags":["look"],"cap":"一只深色的北极狐趴在石头旁，看着镜头。","w":1280,"h":960,"a":"Czeva","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_-_zoopark_Dvorec.jpg"},{"id":"f01","sp":"fennec","tags":["look"],"cap":"耳廓狐的一对大耳朵，正面看着镜头。","w":1280,"h":960,"a":"Caninest","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_Ears_(4394678079).jpg"},{"id":"f02","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐趴着睡觉，两只耳朵向两边张开。","w":1280,"h":853,"a":"Grendelkhan","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Sleeping_Vulpes_zerda_at_Happy_Hollow,_closeup.jpg"},{"id":"f03","sp":"fennec","tags":["group","look"],"cap":"两只耳廓狐挤在一起，看向镜头。","w":1280,"h":907,"a":"Angelia Maharani","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:2-Fennec-Foxes-7-18-09-Tad-Motoyama-.-.jpg"},{"id":"f04","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐在阳光下睡觉，耳朵内侧透着光。","w":1280,"h":960,"a":"dierk schaefer","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_(Vulpes_zerda)_-sleeping_-Wilhelma_Zoo-8.jpg"},{"id":"f05","sp":"fennec","tags":["look"],"cap":"一只耳廓狐趴在木桩上，正对着镜头。","w":1280,"h":853,"a":"Kitty Terwolbeck from The Netherlands","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Artis_Desert_fox_-_eye_to_eye_(5528498997).jpg"},{"id":"f06","sp":"fennec","tags":[],"cap":"摩洛哥撒哈拉的沙丘上，一只耳廓狐站在洞口边。","w":1280,"h":799,"a":"Merzougaloisirs","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Desert_fennec_._Sahara_fox_in_Morocco.jpg"},{"id":"f07","sp":"fennec","tags":["yawn"],"cap":"一只耳廓狐在伸懒腰，两条前腿向前伸直。","w":1280,"h":721,"a":"VillageHero from Ulm, Germany","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Budapest_Zoo_-_Stretching_(17111406974).jpg"},{"id":"f08","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐蜷成一团睡觉，尾巴盖着身体。","w":1280,"h":853,"a":"Marco Almbauer","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:W%C3%BCstenfuchs_(Vulpes_zerda).jpg"},{"id":"f09","sp":"fennec","tags":[],"cap":"一只耳廓狐坐着，伸出舌头舔鼻子。","w":1280,"h":960,"a":"Heba AL noor","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Funk_fox_01.jpg"},{"id":"f10","sp":"fennec","tags":["look"],"cap":"一只耳廓狐蜷成一团，只露出脸和耳朵。","w":1280,"h":853,"a":"Ciaro pictures","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_%C3%A0_agoualand_06.jpg"},{"id":"f11","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐侧躺着睡觉，耳朵向后贴着。","w":1280,"h":960,"a":"Daniel Ramirez from Honolulu, USA","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_sleeping_(18166985413).jpg"},{"id":"f12","sp":"fennec","tags":["look"],"cap":"阿尔及利亚的一只耳廓狐，坐在木板上看着镜头。","w":960,"h":1280,"a":"Bachounda","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Algerie_Blida_Chiffa_Source_de_Singes_(73)_Fenec.jpg"},{"id":"f13","sp":"fennec","tags":["group","sleep"],"cap":"两只耳廓狐挨着趴在木箱上睡觉。","w":1280,"h":960,"a":"EGOUNLETY Eudoxie","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Les_fennecs.jpg"},{"id":"f14","sp":"fennec","tags":["look"],"cap":"耳廓狐的脸部特写，眼睛看向镜头。","w":1280,"h":853,"a":"Daniel Ramirez from Honolulu, USA","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_(9163009503).jpg"},{"id":"f15","sp":"fennec","tags":[],"cap":"一只耳廓狐躺着用后脚挠痒，大耳朵张开。","w":1280,"h":960,"a":"ChrisStubbs","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:VulpesZerdaScratching.JPG"},{"id":"f16","sp":"fennec","tags":["look"],"cap":"一只耳廓狐站着回头看镜头，尾巴蓬松，尾尖颜色深。","w":1280,"h":992,"a":"Drew Avery","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg"},{"id":"f17","sp":"fennec","tags":[],"cap":"摩洛哥的沙地上，一只耳廓狐走过。","w":1280,"h":647,"a":"Horatiu Stefanie","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Vulpes_zerda_615513692.jpg"},{"id":"f18","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐趴在石头上睡觉。","w":1280,"h":722,"a":"Wildfeuer","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:2009-03-07Vulpes_zerda024.jpg"},{"id":"f19","sp":"fennec","tags":["group"],"cap":"两只耳廓狐蜷在一起休息。","w":1280,"h":853,"a":"Ciaro pictures","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_%C3%A0_agoualand_05.jpg"},{"id":"f20","sp":"fennec","tags":[],"cap":"东京的一只耳廓狐，坐着回头，尾巴绕在身前。","w":947,"h":1280,"a":"Sergey Galyonkin","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:2018-09-24_a_Vulpes_zerda_in_Tokyo.jpg"},{"id":"f21","sp":"fennec","tags":["look"],"cap":"一只耳廓狐趴在红色的沙土上，眯着眼睛。","w":1130,"h":1280,"a":"Azza Hussein","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Funk_fox_sleepy.jpg"},{"id":"f22","sp":"fennec","tags":["sleep"],"cap":"一只耳廓狐蜷着睡觉，耳朵还竖着。","w":1280,"h":960,"a":"LadyofHats","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Vulpes_zerda_mexico_zoo.jpg"},{"id":"f23","sp":"fennec","tags":["group","look"],"cap":"几只耳廓狐挤在沙地上，其中一只探头看向镜头。","w":1280,"h":857,"a":"Anass ERRIHANI","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Fennec_Fox_Peek.jpg"},{"id":"f24","sp":"fennec","tags":[],"cap":"一只耳廓狐趴在干草上，看向前方。","w":1280,"h":853,"a":"Zhuravlik","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Vulpes_zerda_eka_zoo.jpg"},{"id":"f25","sp":"fennec","tags":[],"cap":"一只耳廓狐站着，张开了嘴。","w":1280,"h":960,"a":"Heba AL noor","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Funk_fox_02.jpg"},{"id":"f26","sp":"fennec","tags":["look"],"cap":"一只耳廓狐蜷在树桩上，抬头看。","w":1280,"h":960,"a":"Kyslinka27","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B2%D0%B0%D1%80%D0%B8%D0%BD%D0%B8_%D1%87%D0%B5%D1%80%D0%BA%D0%B0%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA%D1%83.jpg"}];
+const PById = Object.fromEntries(PHOTOS.map((p) => [p.id, p]));
+const IMG_MB = 20;
+
+/* 小知识 */
+const NOTES = [
+  { id: 'ears', t: '耳朵大小和住的地方', d: '耳廓狐的耳朵为什么那么大，白狐的为什么那么小' },
+  { id: 'coat', t: '白狐的两身毛', d: '冬天白、夏天棕，还有一年到头偏深色的蓝色型' },
+  { id: 'kits', t: '狐狸宝宝的头几个月', d: '从看不见、听不见，到长成大狐狸' },
+  { id: 'pounce', t: '赤狐扑鼠', d: '先听，再跳，在空中用尾巴调方向' },
+  { id: 'tail', t: '大尾巴有什么用', d: '保暖、保持平衡' },
+  { id: 'voice', t: '狐狸的叫声', d: '赤狐有 12 种叫声' },
+  { id: 'china', t: '中国的野狐', d: '赤狐、藏狐、沙狐，2021 年起都是国家二级保护动物' },
+];
+
+/* =========================================================
+   本机记录与设置
+   ========================================================= */
+const LOG_KEY = 'fox-album-log', PREF_KEY = 'fox-album-prefs', IMG_CACHE = 'fox-album-img';
+const log = { fav: {} };
+let lastSaved = null, saveErr = '';
+try { Object.assign(log, JSON.parse(localStorage.getItem(LOG_KEY) || '{}')); } catch (e) {}
+const prefs = { pal: 'oat', font: 'normal', theme: 'auto', cols: 2, sp: 'all', tag: 'all' };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) {}
+
+function persist() {
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); lastSaved = new Date(); saveErr = ''; }
+  catch (e) { saveErr = '浏览器不允许保存'; }
+}
+function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} }
+function applyPrefs() {
+  const r = document.documentElement;
+  r.setAttribute('data-palette', prefs.pal);
+  r.setAttribute('data-font', prefs.font);
+  if (prefs.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', prefs.theme);
+  r.style.setProperty('--cols', String(prefs.cols));
+  savePrefs();
+}
+applyPrefs();
+function today() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function toggleFav(id) {
+  if (log.fav[id]) delete log.fav[id]; else log.fav[id] = today();
+  persist();
+}
+
+/* =========================================================
+   路由：#album[/照片] · #fox[/种类[/照片]] · #notes[/篇] · #me[/照片]
+   ========================================================= */
+let route = { tab: 'album', a: '', b: '' };
+function parseHash() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  const [tab, a, b] = h.split('/');
+  route = { tab: ['album', 'fox', 'notes', 'me'].includes(tab) ? tab : 'album', a: a || '', b: b || '' };
+}
+
+/* ---------- 公用片段 ---------- */
+const big = (p) => `img/${p.id}.jpg`;
+const small = (p) => `img/t/${p.id}.jpg`;
+function tile(p, href) {
+  return `<a class="tile" href="${href}"><img src="${small(p)}" width="400" height="400" loading="lazy" alt="${esc(p.cap)}">${log.fav[p.id] ? '<span class="favmark">已收藏</span>' : ''}</a>`;
+}
+function grid(list, hrefOf, cls) {
+  return `<div class="grid${cls ? ' ' + cls : ''}">${list.map((p) => tile(p, hrefOf(p))).join('')}</div>`;
+}
+function spCount(id) { return PHOTOS.filter((p) => p.sp === id).length; }
+function albumList() {
+  return PHOTOS.filter((p) => (prefs.sp === 'all' || p.sp === prefs.sp) && (prefs.tag === 'all' || p.tags.includes(prefs.tag)));
+}
+function favList() {
+  return PHOTOS.filter((p) => log.fav[p.id]).sort((x, y) => (log.fav[x.id] < log.fav[y.id] ? 1 : log.fav[x.id] > log.fav[y.id] ? -1 : 0));
+}
+function filterLabel() {
+  const a = prefs.sp === 'all' ? '全部' : SPById[prefs.sp].n;
+  return prefs.tag === 'all' ? a : a + ' · ' + TAGName[prefs.tag];
+}
+function todayPhoto() {
+  if (!PHOTOS.length) return null;
+  const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  let step = 7; while (PHOTOS.length % step === 0) step += 2;
+  return PHOTOS[(n * step) % PHOTOS.length];
+}
+
+/* ---------- 画册 ---------- */
+function renderAlbum() {
+  const v = $('#v-album');
+  if (route.a) return renderViewer(v, route.a, { list: albumList(), label: filterLabel(), base: '#album', back: '返回画册' });
+  const list = albumList(), t = todayPhoto();
+  const inSp = PHOTOS.filter((p) => prefs.sp === 'all' || p.sp === prefs.sp);
+  v.innerHTML = `<header class="pagehead"><h1 id="h-album">狐狸画册</h1>
+      <p class="sub">${PHOTOS.length} 张照片 · ${SP.map((s) => s.n + ' ' + spCount(s.id)).join(' · ')}</p></header>
+    ${t ? `<section class="card today"><div class="between"><h2>今天这张</h2><span class="note num">${today()}</span></div>
+      <a href="#album/${t.id}"><img src="${big(t)}" width="${t.w}" height="${t.h}" alt="${esc(t.cap)}"></a>
+      <p>${esc(t.cap)}</p><p class="note">${SPById[t.sp].n} · 每天换一张，同一天里不变。</p></section>` : ''}
+    <section class="filters" aria-label="筛选照片">
+      <div class="seg full" role="group" aria-label="种类">
+        <button type="button" data-sp="all">全部 ${PHOTOS.length}</button>
+        ${SP.map((s) => `<button type="button" data-sp="${s.id}">${s.n} ${spCount(s.id)}</button>`).join('')}
+      </div>
+      <div class="chips" role="group" aria-label="照片内容">
+        <button type="button" class="chip" data-tag="all">全部</button>
+        ${TAGS.map(([k, n]) => { const c = inSp.filter((p) => p.tags.includes(k)).length; return `<button type="button" class="chip" data-tag="${k}"${c ? '' : ' disabled'}>${n} ${c}</button>`; }).join('')}
+      </div>
+      <p class="note">${esc(filterLabel())}：${list.length} 张。筛选会保存在这台设备上。</p>
+    </section>
+    ${list.length ? grid(list, (p) => '#album/' + p.id) : '<p class="empty">这个组合下没有照片。可以换一个种类或内容。</p>'}`;
+  v.querySelectorAll('[data-sp]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.sp === prefs.sp));
+    b.onclick = () => {
+      prefs.sp = b.dataset.sp;
+      const ok = prefs.tag === 'all' || PHOTOS.some((p) => (prefs.sp === 'all' || p.sp === prefs.sp) && p.tags.includes(prefs.tag));
+      if (!ok) prefs.tag = 'all';
+      savePrefs(); renderAlbum();
+    };
+  });
+  v.querySelectorAll('[data-tag]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.tag === prefs.tag));
+    b.onclick = () => { prefs.tag = b.dataset.tag; savePrefs(); renderAlbum(); };
+  });
+}
+
+/* ---------- 看大图（画册、档案、我的共用） ---------- */
+let swipe = null;
+function renderViewer(v, pid, ctx) {
+  const p = PById[pid];
+  if (!p) {
+    v.innerHTML = `<a class="btn quiet back" href="${ctx.base}">${ctx.back}</a><p class="empty">没有找到这张照片。可能是地址写错了，或照片已经换掉。请回到列表重新选择。</p>`;
+    return;
+  }
+  let list = ctx.list, label = ctx.label;
+  if (!list.includes(p)) { list = PHOTOS; label = '全部'; }
+  const i = list.indexOf(p), prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  const s = SPById[p.sp], fav = !!log.fav[p.id];
+  v.innerHTML = `<h1 class="visually" id="h-${route.tab}" hidden>${esc(s.n)}照片</h1>
+    <div class="vbar"><a class="btn quiet" href="${ctx.base}">${ctx.back}</a><span class="note num">${esc(label)} · ${i + 1} / ${list.length}</span></div>
+    <div class="vnav">
+      <a class="btn quiet" href="${ctx.base}/${prev.id}">上一张</a>
+      <button class="btn quiet" type="button" id="fav-btn" aria-pressed="${fav}">${fav ? '已收藏' : '收藏这张'}</button>
+      <a class="btn quiet" href="${ctx.base}/${next.id}">下一张</a>
+    </div>
+    <figure class="big"><img id="big-img" src="${big(p)}" width="${p.w}" height="${p.h}" alt="${esc(p.cap)}"></figure>
+    <section class="card">
+      <p class="cap">${esc(p.cap)}</p>
+      <div class="chips"><a class="chip" href="#fox/${s.id}">${s.n}档案</a>${p.tags.map((k) => `<span class="chip">${TAGName[k]}</span>`).join('')}</div>
+      <p class="src">照片：${esc(p.a)} · ${esc(p.l)} · <a href="${p.u}" target="_blank" rel="noopener">原图页面</a>（Wikimedia Commons，本手帐只缩小了尺寸）</p>
+      <p class="note">左右滑动照片也可以换上一张、下一张。双指可以放大。</p>
+    </section>`;
+  $('#fav-btn').onclick = (e) => {
+    toggleFav(p.id);
+    const on = !!log.fav[p.id];
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    e.currentTarget.textContent = on ? '已收藏' : '收藏这张';
+  };
+  const img = $('#big-img');
+  img.addEventListener('touchstart', (e) => { if (e.touches.length === 1) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY }; else swipe = null; }, { passive: true });
+  img.addEventListener('touchend', (e) => {
+    if (!swipe || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y; swipe = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && window.visualViewport && window.visualViewport.scale <= 1.01) {
+      location.hash = ctx.base.slice(1) + '/' + (dx < 0 ? next.id : prev.id);
+    }
+  });
+  keyNav = { prev: ctx.base + '/' + prev.id, next: ctx.base + '/' + next.id };
+  const pre = new Image(); pre.src = big(next);
+}
+let keyNav = null;
+document.addEventListener('keydown', (e) => {
+  if (!keyNav || e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowLeft') location.hash = keyNav.prev;
+  if (e.key === 'ArrowRight') location.hash = keyNav.next;
+});
+
+/* ---------- 档案 ---------- */
+function rangeChart(title, max, ticks, unit, rows, foot) {
+  const pct = (x) => (x / max * 100).toFixed(2) + '%';
+  return `<div class="cmp"><h3>${title}</h3>
+    ${rows.map((r) => `<div class="cmp-row"><span>${r.n}</span><div class="cmp-track" aria-hidden="true">${r.lo == null ? '' : `<i style="left:${pct(r.lo)};width:${pct(r.hi - r.lo)}"></i>`}</div><span class="cmp-v num">${r.txt}</span></div>`).join('')}
+    <div class="cmp-row"><span></span><div class="cmp-axis" aria-hidden="true">${ticks.map((t) => `<span style="left:${pct(t)}">${t}</span>`).join('')}</div><span class="cmp-v">${unit}</span></div>
+    ${foot ? `<p class="note">${foot}</p>` : ''}</div>`;
+}
+function compareCard() {
+  return `<section class="card"><h2>放在一起比</h2>
+    ${rangeChart('体长（不含尾巴）', 100, [0, 25, 50, 75, 100], 'cm', [
+      { n: '赤狐', lo: 45, hi: 90, txt: '45–90' }, { n: '白狐', lo: 41, hi: 68, txt: '41–68' }, { n: '耳廓狐', lo: 34.5, hi: 39.5, txt: '34.5–39.5' }])}
+    ${rangeChart('体重', 15, [0, 5, 10, 15], 'kg', [
+      { n: '赤狐', lo: 2.2, hi: 14, txt: '2.2–14' }, { n: '白狐', lo: 1.4, hi: 9.4, txt: '1.4–9.4' }, { n: '耳廓狐', lo: 1, hi: 1.9, txt: '1–1.9' }])}
+    ${rangeChart('耳长', 15, [0, 5, 10, 15], 'cm', [
+      { n: '赤狐', lo: 7.7, hi: 12.5, txt: '7.7–12.5' }, { n: '白狐', lo: null, txt: '短，无数字' }, { n: '耳廓狐', lo: 9, hi: 10, txt: '9–10' }],
+      '白狐的耳朵在资料里只写“短而厚”，没有统一的测量范围，所以这一行空着。耳廓狐的耳朵和赤狐差不多长，但它的身体只有赤狐的一半左右。')}
+    <p class="note">横条是公狐和母狐合在一起的范围。数字来自英文维基百科对应条目（2026 年 12 月 15 日查阅），不同资料的测量范围略有出入。</p>
+  </section>`;
+}
+function renderFox() {
+  const v = $('#v-fox');
+  const s = SPById[route.a];
+  if (s && route.b) {
+    return renderViewer(v, route.b, { list: PHOTOS.filter((p) => p.sp === s.id), label: s.n, base: '#fox/' + s.id, back: '返回' + s.n + '档案' });
+  }
+  if (s) return renderSpecies(v, s);
+  v.innerHTML = `<header class="pagehead"><h1 id="h-fox">狐狸档案</h1><p class="sub">三种狐狸的体型、住处和习性</p></header>
+    <ul class="splist">${SP.map((x) => { const h = PById[x.hero] || PHOTOS.find((p) => p.sp === x.id); return `<li><a href="#fox/${x.id}">${h ? `<img class="thumb" src="${small(h)}" width="64" height="64" alt="">` : '<span></span>'}<div><div class="sp-name">${x.n}${x.formal !== x.n ? `<span class="sp-meta">（${x.formal}）</span>` : ''}</div><div class="sp-meta">${x.one}</div></div></a></li>`; }).join('')}</ul>
+    ${compareCard()}`;
+}
+function renderSpecies(v, s) {
+  const ph = PHOTOS.filter((p) => p.sp === s.id), hero = PById[s.hero] || ph[0];
+  v.innerHTML = `<a class="btn quiet back" href="#fox">返回档案</a>
+    <header class="sp-head pagehead"><h1 id="h-fox">${s.n}</h1><p class="sci">${s.formal} · <i>${s.sci}</i> · ${s.en}</p><p class="note">${s.aka}</p></header>
+    ${hero ? `<a class="hero" href="#fox/${s.id}/${hero.id}"><img src="${big(hero)}" width="${hero.w}" height="${hero.h}" alt="${esc(hero.cap)}"></a>` : ''}
+    <section class="card"><h2>基本情况</h2><dl class="kv">${s.kv.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl></section>
+    <section class="card"><h2>怎么认</h2><ul class="marks">${s.marks.map((x) => `<li>${x}</li>`).join('')}</ul></section>
+    <section class="card"><h2>繁殖和幼崽</h2><ul class="marks">${s.family.map((x) => `<li>${x}</li>`).join('')}</ul></section>
+    <section class="card"><h2>有意思的事</h2><ul class="marks">${s.facts.map((x) => `<li>${x}</li>`).join('')}</ul></section>
+    <section class="card"><h2>${s.n}的照片 · ${ph.length} 张</h2>${grid(ph, (p) => '#fox/' + s.id + '/' + p.id, 'cols3')}</section>`;
+}
+
+/* ---------- 小知识 ---------- */
+function photosBy(ids) { return ids.map((id) => PById[id]).filter(Boolean); }
+function noteBody(id) {
+  const strip = (list) => (list.length ? `<section class="card"><h2>相关照片</h2>${grid(list, (p) => '#album/' + p.id, 'cols3')}</section>` : '');
+  if (id === 'ears') return `<section class="card prose">
+      <p>同一类恒温动物里，住在冷地方的，耳朵、尾巴、四肢这些伸出身体的部分往往更短，散热少；住在热地方的往往更长，散热多。这个规律叫“艾伦法则”。</p>
+      <p>三种狐狸大致符合这个规律：</p>
+      <ul class="marks"><li>白狐住在北极，耳朵短而厚，口鼻和腿也短。</li><li>赤狐住在温带，耳长 7.7–12.5 cm，约为体长的七分之一。</li><li>耳廓狐住在撒哈拉，耳长 9–10 cm，约为体长的四分之一，是犬科里耳朵和身体比例最大的。</li></ul>
+      <p class="note">“七分之一”“四分之一”按耳长和体长范围的中间值估算。</p>
+      <p>耳廓狐的大耳朵除了散热，也可能用来听清猎物的位置。</p></section>
+      ${strip(photosBy(['a01', 'a04', 'r01', 'r29', 'f01', 'f14']))}`;
+  if (id === 'coat') return `<section class="card prose">
+      <p>北极狐有两种颜色类型：</p>
+      <ul class="marks"><li>白色型：冬天全身白色；夏天背部是棕色，两侧和腹部浅一些。全世界的北极狐约 90% 是这一型，也就是常说的“白狐”。</li>
+      <li>蓝色型：夏天是黑色、棕色或灰色，冬天只稍微变浅。在冰岛占 65–70%，在北欧占 25–30%。</li></ul>
+      <p>它一年换两次毛。冬毛的长度是夏毛的两倍，约 70% 是细软的底绒，是哺乳动物里保暖最好的毛。脚掌底下也长毛，学名 lagopus 的意思就是“兔子的脚”。</p></section>
+      ${strip(photosBy(['a09', 'a01', 'a22', 'a25', 'a28', 'a19']))}`;
+  if (id === 'kits') return `<section class="card prose"><h2>赤狐</h2>
+      <ol class="steps">
+        <li><b>第 0 天</b>出生。看不见、听不见，也没有牙。每窝平均 4–6 只。</li>
+        <li><b>13–15 天</b>睁开眼睛。</li>
+        <li><b>3–4 周</b>开始走出洞口，开始吃固体食物。</li>
+        <li><b>6–7 周</b>不再吃奶。</li>
+        <li><b>6–7 个月</b>长到成年的大小。</li>
+      </ol></section>
+      <section class="card prose"><h2>耳廓狐</h2>
+      <ol class="steps">
+        <li><b>第 0 天</b>出生，多在 3–6 月。每窝 1–4 只。</li>
+        <li><b>8–11 天</b>睁开眼睛。</li>
+        <li><b>61–70 天</b>断奶。</li>
+        <li><b>16–17 周</b>父母照顾到这时候。</li>
+      </ol></section>
+      <section class="card prose"><h2>白狐</h2>
+      <p>每窝 3–25 只，是食肉目动物里最多的。旅鼠多的年份，一窝更大。一家住在可以用几十年的老洞里。</p></section>
+      ${strip(photosBy(['r02', 'r04', 'r05', 'r12', 'a05', 'a07']))}`;
+  if (id === 'pounce') return `<section class="card prose">
+      <p>赤狐抓藏在草丛或雪下的老鼠，常用一种固定的动作：</p>
+      <ol class="steps"><li><b>1</b>站住不动，靠声音找准猎物的位置。</li><li><b>2</b>高高跃起，从空中扑下去。</li><li><b>3</b>在空中用尾巴调整方向，落点最远可以在 5 米外。</li></ol>
+      <p>研究者发现，赤狐在长草和雪地里扑得准不准，似乎和它跳的时候身体朝着地球磁场的哪个方向有关。这还是一个推测。</p></section>
+      ${strip(photosBy(['r13', 'r23', 'r14']))}`;
+  if (id === 'tail') return `<section class="card prose">
+      <ul class="marks"><li>赤狐的尾巴长 30–55.5 cm，超过体长的一半。扑鼠时在空中用尾巴调整方向。</li>
+      <li>白狐的尾巴约为体长的三分之一。</li><li>耳廓狐的尾巴长 23–25 cm，蓬松，尾尖颜色深。</li>
+      <li>狐狸睡觉时常把身体蜷成一团，用尾巴围住身体、盖住鼻子和脚。画册的“睡觉”里有不少这样的照片。</li></ul></section>
+      ${strip(photosBy(['r11', 'r03', 'a17', 'a18', 'f08', 'f16']))}`;
+  if (id === 'voice') return `<section class="card prose">
+      <p>这里只用文字描述，不放声音。</p>
+      <ul class="marks"><li>赤狐：成年狐有 12 种叫声，幼崽有 8 种，音高跨 5 个八度。最常见的联络声是三到五声连着的短吠。打架时会发出喉咙里的连串咯咯声。有些叫声听起来像人在尖叫。</li>
+      <li>耳廓狐：有吠叫、类似呼噜的声音、尖声短叫和吱吱声。</li></ul></section>`;
+  if (id === 'china') return `<section class="card prose">
+      <p>中国野外有三种狐狸：赤狐、藏狐和沙狐。2021 年公布的《国家重点保护野生动物名录》里，三种都列为国家二级重点保护野生动物。</p>
+      <ul class="marks"><li>赤狐：在中国分布很广。</li><li>藏狐：住在青藏高原，脸看起来方方的。</li><li>沙狐：住在北方和西北的草原、半荒漠。</li></ul>
+      <p>白狐（北极狐）和耳廓狐在中国没有野生分布。</p></section>
+      ${strip(photosBy(['r01', 'r24', 'r30']))}`;
+  return '';
+}
+function renderNotes() {
+  const v = $('#v-notes');
+  const n = NOTES.find((x) => x.id === route.a);
+  if (n) {
+    v.innerHTML = `<a class="btn quiet back" href="#notes">返回小知识</a><header class="pagehead"><h1 id="h-notes">${n.t}</h1><p class="sub">${n.d}</p></header>${noteBody(n.id)}`;
+    return;
+  }
+  v.innerHTML = `<header class="pagehead"><h1 id="h-notes">小知识</h1><p class="sub">${NOTES.length} 篇，每篇一两分钟读完</p></header>
+    <ul class="toc">${NOTES.map((x) => `<li><a href="#notes/${x.id}"><span>${x.t}</span><span class="d">${x.d}</span></a></li>`).join('')}</ul>`;
+}
+
+/* ---------- 我的 ---------- */
+let dl = null; // 离线保存进度 { done, total, stop, err, running }
+let cachedCount = null;
+async function countCached() {
+  if (!('caches' in window)) { cachedCount = -1; return; }
+  try {
+    const c = await caches.open(IMG_CACHE);
+    const keys = await c.keys();
+    const set = new Set(keys.map((k) => new URL(k.url).pathname.split('/').pop()));
+    cachedCount = PHOTOS.filter((p) => set.has(p.id + '.jpg')).length;
+  } catch (e) { cachedCount = -1; }
+}
+function dlText() {
+  if (dl && dl.running) return `正在保存：${dl.done} / ${dl.total} 张。可以离开这一页，保存会继续；点“停止保存”可以随时停下。`;
+  if (dl && dl.finished) return `已保存 ${dl.done} / ${dl.total} 张${dl.err ? `，其中 ${dl.err} 张没有保存成功（网络中断）。可以再点一次“保存全部照片”补上` : '。没有网络时也能看全部照片'}。`;
+  if (dl && dl.stopped) return `已停止：保存了 ${dl.done} / ${dl.total} 张。再点“保存全部照片”会从没保存的那张继续。`;
+  if (cachedCount === -1) return '这个浏览器不支持离线保存照片。';
+  if (cachedCount === null) return '正在检查已保存的照片……';
+  return `这台设备上已保存 ${cachedCount} / ${PHOTOS.length} 张大图。`;
+}
+function renderDl() {
+  const el = $('#dl-msg'); if (el) el.textContent = dlText();
+  const bar = $('#dl-bar'); if (bar) { const d = dl ? dl.done : (cachedCount > 0 ? cachedCount : 0); bar.style.width = (PHOTOS.length ? d / PHOTOS.length * 100 : 0) + '%'; }
+  const go = $('#dl-go'), st = $('#dl-stop');
+  if (go) go.disabled = !!(dl && dl.running) || cachedCount === -1;
+  if (st) st.disabled = !(dl && dl.running);
+}
+async function saveAll() {
+  if (!('caches' in window) || (dl && dl.running)) return;
+  dl = { done: 0, total: PHOTOS.length, err: 0, stop: false, running: true };
+  renderDl();
+  const c = await caches.open(IMG_CACHE);
+  for (const p of PHOTOS) {
+    if (dl.stop) break;
+    let ok = true;
+    for (const u of [big(p), small(p)]) {
+      const req = new Request(u);
+      try {
+        if (!(await c.match(req))) { const r = await fetch(req); if (r.ok) await c.put(req, r); else ok = false; }
+      } catch (e) { ok = false; }
+    }
+    if (!ok) dl.err++;
+    dl.done++;
+    renderDl();
+  }
+  dl.running = false;
+  if (dl.stop) dl.stopped = true; else dl.finished = true;
+  await countCached();
+  renderDl();
+}
+function statusText() {
+  const where = '收藏只保存在这台设备上，不会上传。换手机或删除主屏幕图标前，请先导出备份。';
+  const when = lastSaved ? `最近保存 ${pad(lastSaved.getHours())}:${pad(lastSaved.getMinutes())}。` : '';
+  const err = saveErr ? ` 保存失败（${saveErr}）。可能是浏览器开了无痕模式，换成普通模式打开即可保存。` : '';
+  return where + when + err;
+}
+function exportLog() {
+  const d = new Date(), name = 'fox-album-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+  const blob = new Blob([JSON.stringify({ app: 'fox-album', version: 1, exportedAt: d.toISOString(), fav: log.fav }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function importLog(file) {
+  file.text().then((t) => {
+    const d = JSON.parse(t);
+    if (!d || typeof d.fav !== 'object') throw new Error('format');
+    let n = 0;
+    for (const [id, date] of Object.entries(d.fav)) {
+      if (!PById[id] || !/^\d{4}-\d{2}-\d{2}$/.test(String(date))) continue;
+      if (!log.fav[id]) { log.fav[id] = date; n++; }
+    }
+    persist(); renderMe();
+    const m = $('#io-msg'); if (m) m.textContent = '已导入：新增 ' + n + ' 张收藏。原有收藏都保留。';
+  }).catch(() => { const m = $('#io-msg'); if (m) m.textContent = '没有导入：这个文件不是观狐手帐导出的收藏。请选择以 fox-album 开头的 .json 文件。'; });
+}
+function seg(name, key, opts) {
+  return `<div class="pref"><span>${name}</span><div class="seg" role="group" aria-label="${name}">${opts.map(([v, t]) => `<button type="button" data-pref="${key}" data-val="${v}" aria-pressed="${String(prefs[key]) === String(v)}">${t}</button>`).join('')}</div></div>`;
+}
+function renderMe() {
+  const v = $('#v-me');
+  if (route.a) return renderViewer(v, route.a, { list: favList(), label: '收藏', base: '#me', back: '返回我的' });
+  const fl = favList();
+  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  v.innerHTML = `<header class="pagehead"><h1 id="h-me">我的</h1><p class="sub">收藏、显示设置和照片来源</p></header>
+    <div class="card"><div class="stat"><div><span class="v">${fl.length}<span class="note"> / ${PHOTOS.length}</span></span><span class="k">收藏的照片</span></div></div>
+      <p class="status" id="store-status">${statusText()}</p></div>
+    <section class="card"><h2>收藏</h2>${fl.length ? grid(fl, (p) => '#me/' + p.id, 'cols3') : '<p class="note">还没有收藏。在画册里打开一张照片，点“收藏这张”。</p>'}</section>
+    <section class="card"><h2>显示设置</h2>
+      ${seg('配色', 'pal', [['oat', '燕麦'], ['dusk', '暮紫']])}
+      ${seg('深浅', 'theme', [['auto', '跟随手机'], ['light', '浅色'], ['dark', '深色']])}
+      ${seg('字号', 'font', [['normal', '标准'], ['large', '大']])}
+      ${seg('画册每行', 'cols', [[2, '2 张'], [3, '3 张']])}
+      <p class="note">显示设置保存在这台设备上。</p></section>
+    <section class="card"><h2>离线保存照片</h2>
+      <p class="note">看过的照片会留在这台设备上。想在没有网络时也能看全部照片，可以一次保存全部（约 ${IMG_MB} MB）。</p>
+      <div class="bar" aria-hidden="true"><i id="dl-bar" style="width:0%"></i></div>
+      <p class="note" id="dl-msg" aria-live="polite">${dlText()}</p>
+      <div class="row"><button class="btn quiet" type="button" id="dl-go">保存全部照片</button><button class="btn quiet" type="button" id="dl-stop" disabled>停止保存</button></div></section>
+    ${standalone ? '' : `<section class="card"><h2>放到 iPhone 主屏幕</h2>
+      <ol class="marks"><li>用 Safari 打开这一页。</li><li>点屏幕下方的“分享”按钮（方框加向上的箭头）。</li><li>选“添加到主屏幕”，再点“添加”。</li></ol>
+      <p class="note">之后从主屏幕的“观狐手帐”图标打开，会像一个独立的 App，没有浏览器的地址栏。</p></section>`}
+    <section class="card"><h2>备份收藏</h2>
+      <p class="note">导出会生成一个 .json 文件，保存到“文件”App。导入时，文件里的收藏会合并进来，现有收藏不会被删除。</p>
+      <div class="row"><button class="btn quiet" type="button" id="exp-btn">导出收藏</button><label class="btn quiet" for="imp-file">导入收藏</label><input class="file-in" type="file" id="imp-file" accept="application/json,.json"></div>
+      <p class="note" id="io-msg" aria-live="polite"></p></section>
+    <section class="card"><details><summary>照片、资料与字体来源</summary>
+      <p class="note">照片来自 Wikimedia Commons，按各自的知识共享（CC）许可使用，本手帐只缩小了尺寸。点编号可打开原图页面，查看完整的作者与许可信息。</p>
+      ${SP.map((s) => `<h3>${s.n}</h3><ul class="credits">${PHOTOS.filter((p) => p.sp === s.id).map((p) => `<li><a href="${p.u}" target="_blank" rel="noopener">${p.id}</a>：${esc(p.a)} · ${esc(p.l)}</li>`).join('')}</ul>`).join('')}
+      <p class="note">资料：英文维基百科 Red fox、Arctic fox、Fennec fox 条目（2026 年 12 月 15 日查阅）；2021 年《国家重点保护野生动物名录》。</p>
+      <p class="note">字体：霞鹜文楷 GB 屏幕阅读版，SIL Open Font License 1.1（<a href="licenses/LXGW-WenKai-Screen-OFL.txt">许可全文</a>）。</p></details></section>`;
+  $('#exp-btn').onclick = exportLog;
+  $('#imp-file').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) importLog(f); e.target.value = ''; };
+  $('#dl-go').onclick = saveAll;
+  $('#dl-stop').onclick = () => { if (dl) dl.stop = true; };
+  v.querySelectorAll('[data-pref]').forEach((b) => {
+    b.onclick = () => { const k = b.dataset.pref; prefs[k] = k === 'cols' ? Number(b.dataset.val) : b.dataset.val; applyPrefs(); renderMe(); };
+  });
+  renderDl();
+  if (cachedCount === null || !(dl && dl.running)) countCached().then(renderDl);
+}
+
+/* ---------- 总渲染 ---------- */
+function render() {
+  keyNav = null;
+  ['album', 'fox', 'notes', 'me'].forEach((t) => { $('#v-' + t).hidden = t !== route.tab; });
+  document.querySelectorAll('.tabbar a').forEach((a) => { if (a.dataset.tab === route.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (route.tab === 'album') renderAlbum();
+  if (route.tab === 'fox') renderFox();
+  if (route.tab === 'notes') renderNotes();
+  if (route.tab === 'me') renderMe();
+}
+window.addEventListener('hashchange', () => {
+  const prev = route.tab + '/' + route.a + '/' + route.b;
+  parseHash();
+  render();
+  if (prev !== route.tab + '/' + route.a + '/' + route.b) window.scrollTo(0, 0);
+});
+parseHash();
+render();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+</script>
+</body>
+</html>
