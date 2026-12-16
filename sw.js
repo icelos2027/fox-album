@@ -1,6 +1,6 @@
 // 离线缓存：页面“先网络、失败用缓存”；字体等静态文件“先缓存、再网络”。
 // 照片放在单独的 fox-album-img 缓存里，升级版本时不删除；“我的 → 保存全部照片”也写进这个缓存。收藏不经过这里。
-const CACHE = 'fox-album-v1';
+const CACHE = 'fox-album-v2';
 const IMG = 'fox-album-img';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png',
   './fonts/lxgwwenkaigbscreen/result.min.css', './fonts/lxgwwenkaimonogbscreen/result.min.css'];
