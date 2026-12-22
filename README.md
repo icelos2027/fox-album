@@ -6,7 +6,7 @@
 - 收藏只存在本机 localStorage，可在“我的”里导出 / 导入 JSON。
 - “我的 → 保存全部照片”把所有照片存进浏览器缓存，没有网络时也能看。
 
-纯静态，无构建步骤：改 `index.html` 后推送到 `main`，GitHub Actions 自动发布。改了页面或字体时把 `sw.js` 里的 `CACHE` 版本号加一（照片缓存 `fox-album-img` 不随版本删除）。
+纯静态，无构建步骤：改完页面后运行一次本机脚本 `reading/wenkai/refresh.py`，它按内容更新 `fonts/` 和 `sw.js` 里的版本号（照片缓存 `fox-album-img` 不随版本删除）；推送到 `main` 后 GitHub Actions 自动发布。
 
 ## 换照片
 

@@ -14,8 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./fonts/lxgwwenkaigbscreen/result.min.css">
-<link rel="stylesheet" href="./fonts/lxgwwenkaimonogbscreen/result.min.css">
+<link rel="stylesheet" href="fonts/ui.css">
 <style>
 /* 布局：手机单栏，一屏一个任务；底部固定四个标签（画册 / 档案 / 小知识 / 我的）。
    配色沿用「慢慢联系」「冬鸟手帐」：燕麦（默认）/ 暮紫，各有浅深两套；不用纯白纯黑；无动画；实线细边框。 */
@@ -31,7 +30,7 @@
   --accent-soft: #ebe1d3;
   --accent-strong: #5e4a34;
   --font-body: 'LXGW WenKai GB Screen', 'LXGW WenKai Screen', 'LXGW WenKai', 'LXGW WenKai TC', 'Kaiti SC', 'STKaiti', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
-  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai Mono TC', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai GB Screen', 'LXGW WenKai Mono TC', ui-monospace, 'SF Mono', Menlo, monospace;
   --fs-s: 0.8125rem;
   --fs-m: 0.9375rem;
   --fs-b: 1rem;
@@ -108,7 +107,7 @@ button { font: inherit; color: inherit; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .chip { display: inline-block; font-size: var(--fs-s); border: 1px solid var(--border); background: var(--bg); border-radius: 6px; padding: 1px 10px; color: var(--text); text-decoration: none; }
 a.chip:hover { border-color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 button.chip { cursor: pointer; padding: 3px 10px; }
 button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 button.chip:disabled { opacity: 0.45; cursor: default; }
@@ -126,7 +125,7 @@ button.chip:disabled { opacity: 0.45; cursor: default; }
 .grid.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tile { position: relative; display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
 .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tile .favmark { position: absolute; left: 6px; bottom: 6px; font-size: 11px; line-height: 1.6; background: var(--surface); color: var(--accent-strong); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; }
+.tile .favmark { position: absolute; left: 6px; bottom: 6px; font-size: 12px; line-height: 1.6; background: var(--surface); color: var(--accent-strong); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; }
 .today a { display: block; }
 .today img, .hero img { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--surface-2); }
 .empty { padding: 24px 8px; text-align: center; color: var(--muted); font-size: var(--fs-m); }
@@ -162,7 +161,7 @@ dl.kv dd { margin: 0; }
 .cmp-track { position: relative; height: 14px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); }
 .cmp-track i { position: absolute; top: 2px; bottom: 2px; min-width: 4px; border-radius: 2px; background: var(--accent); }
 .cmp-v { color: var(--muted); white-space: nowrap; }
-.cmp-axis { position: relative; height: 16px; font-size: 11px; color: var(--muted); font-family: var(--font-data); }
+.cmp-axis { position: relative; height: 18px; font-size: 12px; color: var(--muted); font-family: var(--font-data); }
 .cmp-axis span { position: absolute; top: 0; transform: translateX(-50%); }
 .cmp-axis span:first-child { transform: none; }
 .cmp-axis span:last-child { transform: translateX(-100%); }
@@ -208,6 +207,13 @@ details[open] > summary { margin-bottom: 10px; }
 .tabbar a[aria-current="page"] { color: var(--accent-strong); background: var(--accent-soft); }
 
 @media (min-width: 560px) { .grid:not(.cols3) { grid-template-columns: repeat(calc(var(--cols) + 1), minmax(0, 1fr)); } }
+
+/* 触屏上的点按高度 */
+@media (pointer: coarse) {
+  .btn, .seg button, .check, summary, select, input[type="search"] { min-height: 44px; }
+  a.chip, button.chip, a.btn, summary { display: inline-flex; align-items: center; justify-content: center; }
+  a.chip, button.chip { min-height: 44px; }
+}
 </style>
 </head>
 <body>
